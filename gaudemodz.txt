@@ -1,0 +1,243 @@
+-- Gấu Hub Demo Full
+local OrionLib = loadstring(game:HttpGet("https://raw.githubusercontent.com/Seven7-lua/Roblox/refs/heads/main/Librarys/Orion/Orion.lua"))()
+local Window = OrionLib:MakeWindow({Name = "Gấu Hub (Demo)", HidePremium = false, SaveConfig = true, ConfigFolder = "GauHubDemo"})
+
+-- ======= MAIN TAB =======
+local MainTab = Window:MakeTab({Name = "Main", Icon = "rbxassetid://73637070863165", PremiumOnly = false})
+
+-- Kill Aura
+MainTab:AddSection({Name = "Kill Aura 👇"})
+local killAura = false
+MainTab:AddToggle({
+    Name = "Kill Aura",
+    Default = false,
+    Callback = function(state)
+        killAura = state
+        task.spawn(function()
+            while killAura do
+                task.wait(0.01)
+                local plr = game.Players.LocalPlayer
+                if plr then
+                    pcall(function()
+                        sethiddenproperty(plr, "SimulationRadius", 112412400000)
+                        sethiddenproperty(plr, "MaxSimulationRadius", 112412400000)
+                    end)
+                    for _, d in pairs(workspace:GetDescendants()) do
+                        if d:IsA("Humanoid") and d.Parent.Name ~= plr.Name then
+                            pcall(function()
+                                d.Health = 0
+                            end)
+                        end
+                    end
+                end
+            end
+        end)
+    end
+})
+
+-- Inf TTK Lag
+MainTab:AddSection({Name = "Inf TTK 👇"})
+local infTTK = false
+MainTab:AddToggle({
+    Name = "Inf TTK",
+    Default = false,
+    Callback = function(state)
+        infTTK = state
+        task.spawn(function()
+            while infTTK do
+                task.wait(0.01)
+                local plr = game.Players.LocalPlayer
+                if plr then
+                    for _, d in pairs(workspace:GetDescendants()) do
+                        if d:IsA("Humanoid") and d.Parent.Name ~= plr.Name then
+                            pcall(function()
+                                d.Health = 0
+                            end)
+                        end
+                    end
+                end
+            end
+        end)
+    end
+})
+
+-- Get Armor
+MainTab:AddSection({Name = "Get Armor 👇 (DEMO - local only)"})
+MainTab:AddButton({
+    Name = "Copy all armor",
+    Callback = function()
+        local Players = game:GetService("Players")
+        local armors = {"Cursed-Armor","Unique-Armor","Darkness-Armor","Thunder-Armor","Diamond-Armor","Golden-Armor","Epic-Armor","Iron-Armor","Wooden-Armor"}
+        for _, player in pairs(Players:GetPlayers()) do
+            local backpack = player:FindFirstChild("Backpack")
+            if backpack then
+                for _, armorName in pairs(armors) do
+                    local armor = backpack:FindFirstChild(armorName)
+                    if armor and armor:FindFirstChild("K") and armor.K:FindFirstChild("Fire") then
+                        pcall(function()
+                            armor.K.Fire:FireServer()
+                        end)
+                    end
+                end
+            end
+        end
+    end    
+})
+
+-- Fast Attack / Auto Skill
+local skills = {"cid","geto","escanor","guts","yoru v3"}
+for _, skillName in pairs(skills) do
+    MainTab:AddButton({
+        Name = skillName,
+        Callback = function()
+            local args = {[1] = 8, [2] = (skillName == "yoru v3" and 3 or 1)}
+            task.spawn(function()
+                while true do
+                    local guiPath
+                    if skillName == "cid" or skillName == "geto" then
+                        guiPath = game.Players.LocalPlayer.PlayerGui.Tengen.Skill1b.Z.TextButtonm1.Hitbox
+                    elseif skillName == "escanor" or skillName == "guts" then
+                        guiPath = game.Players.LocalPlayer.PlayerGui.Zabuza.Skill1b.Z.TextButtonm1.Hitbox
+                    elseif skillName == "yoru v3" then
+                        guiPath = game.Players.LocalPlayer.PlayerGui.YoruV3.Skill1b.Z.TextButtonm1.Hitbox
+                    end
+                    if guiPath then
+                        pcall(function()
+                            guiPath:FireServer(unpack(args))
+                        end)
+                    end
+                    task.wait(0)
+                end
+            end)
+        end
+    })
+end
+
+-- Infinite Real Triple Katana
+MainTab:AddSection({Name = "Inf Real Triple Katana"})
+local infRTK = false
+MainTab:AddToggle({
+    Name = "Inf RTK",
+    Default = false,
+    Callback = function(state)
+        infRTK = state
+        local RTK = workspace.MAP["STARTER ISLAND [ Lv 1+ ]"]:GetChildren()[5]["Real Triple Katana"].Z.Fire
+        task.spawn(function()
+            while infRTK do
+                pcall(function() RTK:FireServer() end)
+                task.wait(0.01)
+            end
+        end)
+    end
+})
+
+-- ======= SECRET FRUIT TAB =======
+local SecretTab = Window:MakeTab({Name = "Secret Fruit", Icon = "rbxassetid://73637070863165", PremiumOnly = false})
+SecretTab:AddSection({Name = "Auto Click Secret Fruit"})
+local autoSecret = false
+SecretTab:AddToggle({
+    Name = "Auto Secret",
+    Default = false,
+    Callback = function(state)
+        autoSecret = state
+        task.spawn(function()
+            while autoSecret do
+                local target = workspace:FindFirstChild("MAP") and workspace.MAP["STARTER ISLAND [ Lv 1+ ]"]:FindFirstChild("Secret Random")
+                if target and target:FindFirstChild("RANDOM") then
+                    pcall(function() fireclickdetector(target.RANDOM) end)
+                end
+                task.wait(0.1)
+            end
+        end)
+    end
+})
+
+-- ======= QUEST TAB =======
+local QuestTab = Window:MakeTab({Name = "Quest", Icon = "rbxassetid://73637070863165", PremiumOnly = false})
+QuestTab:AddSection({Name = "Auto Accept Quest"})
+local autoQuest = false
+QuestTab:AddToggle({
+    Name = "Auto Quest",
+    Default = false,
+    Callback = function(state)
+        autoQuest = state
+        task.spawn(function()
+            while autoQuest do
+                for i=1,3 do
+                    local event = game.Players.LocalPlayer.PlayerGui:FindFirstChild("QuestTake") and game.Players.LocalPlayer.PlayerGui.QuestTake:FindFirstChild("Accept"..i)
+                    if event then
+                        pcall(function() event.RemoteEvent:FireServer() end)
+                    end
+                end
+                task.wait(1)
+            end
+        end)
+    end
+})
+
+-- ======= TELEPORT TAB =======
+local TeleTab = Window:MakeTab({Name = "Teleport", Icon = "rbxassetid://73637070863165", PremiumOnly = false})
+TeleTab:AddSection({Name = "Bấm vào để dịch chuyển"})
+local tpPositions = {
+    ["Đảo Khởi Đầu"] = CFrame.new(485.583771, 35.5632935, -511.945404),
+    ["Đảo Tuyết"] = CFrame.new(-915.918945, 33.7605095, 282.443604),
+    ["Đảo Cát"] = CFrame.new(-708.765259, 69.1108398, 1745.13916),
+    ["Đảo Trời"] = CFrame.new(-4594.52393, 4279.44092, 474.423523),
+    ["Thị Trấn End"] = CFrame.new(-2223.75146, 36.3414612, 1965.90369),
+    ["Đảo Minh Mama"] = CFrame.new(2569.90283, 51.1074524, -65.4458542),
+    ["Đảo Dark"] = CFrame.new(-3465.68188, 66.2542191, 3718.19531),
+    ["Đảo Kaido"] = CFrame.new(-685, 87690, 789),
+    ["Đảo Platium"] = CFrame.new(-1258, 87700, 3260),
+    ["Đảo Marine"] = CFrame.new(-160, 87750, -2010),
+    ["Đảo Nickbeo"] = CFrame.new(-1600, 87700, 637),
+    ["Đảo Garou"] = CFrame.new(1600, 87700, 1073),
+    ["Đảo Sukuna"] = CFrame.new(1500, 87700, 2800),
+    ["Đảo Grab"] = CFrame.new(2040, 87700, 50),
+    ["Đảo CID và Geto"] = CFrame.new(1635, 87710, -1085),
+    ["Đảo Sun"] = CFrame.new(1603, 87700, -2191)
+}
+for name, cf in pairs(tpPositions) do
+    TeleTab:AddButton({
+        Name = name,
+        Callback = function()
+            local plr = game.Players.LocalPlayer
+            if plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+                plr.Character.HumanoidRootPart.CFrame = cf
+            end
+        end
+    })
+end
+
+-- ======= TOGGLE UI =======
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "Toggleui"
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.ResetOnSpawn = false
+
+local Toggle = Instance.new("TextButton")
+Toggle.Name = "Toggle"
+Toggle.Parent = ScreenGui
+Toggle.BackgroundColor3 = Color3.fromRGB(0,0,0)
+Toggle.BackgroundTransparency = 0.5
+Toggle.Position = UDim2.new(0, 0, 0.454706937, 0)
+Toggle.Size = UDim2.new(0, 50, 0, 50)
+Toggle.Draggable = true
+
+local Corner = Instance.new("UICorner")
+Corner.CornerRadius = UDim.new(0.2, 0)
+Corner.Parent = Toggle
+
+local Image = Instance.new("ImageLabel")
+Image.Name = "Icon"
+Image.Parent = Toggle
+Image.Size = UDim2.new(1, 0, 1, 0)
+Image.BackgroundTransparency = 1
+Image.Image = "rbxassetid://736370708631"
+
+local Corner2 = Instance.new("UICorner")
+Corner2.CornerRadius = UDim.new(0.2, 0)
+Corner2.Parent = Image
+
+Toggle.MouseButton1Click:Connect(function()
+    OrionLib:ToggleUi()
+end)
